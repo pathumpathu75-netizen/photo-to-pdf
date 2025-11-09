@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo to PDF Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #007bff;
+    }
+    input[type="file"] {
+      margin: 20px 0;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .ad-container {
+      margin: 25px auto;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>📸 Photo to PDF Converter</h1>
+  <p>Select one or more photos and convert them to a single PDF file.</p>
+
+  <!-- 🔹 Adsterra Ad -->
+  <div class="ad-container">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '9e8bcb6cd3bdb0d534c6e34d43bf68df',
+        'format' : 'iframe',
+        'height' : 60,
+        'width' : 468,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/9e8bcb6cd3bdb0d534c6e34d43bf68df/invoke.js"></script>
+  </div>
+
+  <input type="file" id="imageInput" multiple accept="image/*"><br>
+  <button onclick="convertToPDF()">Convert to PDF</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    async function convertToPDF() {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF();
+      const files = document.getElementById('imageInput').files;
+
+      if (files.length === 0) {
+        alert('Please select at least one image.');
+        return;
+      }
+
+      for (let i = 0; i < files.length; i++) {
+        const img = await readFileAsDataURL(files[i]);
+        const imgProps = pdf.getImageProperties(img);
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+        if (i > 0) pdf.addPage();
+        pdf.addImage(img, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+      }
+
+      pdf.save('converted.pdf');
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+  </script>
+</body>
+</html>
